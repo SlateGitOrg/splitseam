@@ -1,0 +1,149 @@
+{
+  "captures": [
+    {
+      "attack": false,
+      "capture": "clean-dns.pcap",
+      "expected": {},
+      "scenario": "clean-dns",
+      "sid": null,
+      "summary": "DNS exchange inside an 802.1Q tag",
+      "target": "10.0.0.53",
+      "visible_under": null
+    },
+    {
+      "attack": false,
+      "capture": "clean-http-a.pcap",
+      "expected": {},
+      "scenario": "clean-http-a",
+      "sid": null,
+      "summary": "ordinary HTTP session",
+      "target": "10.0.0.10",
+      "visible_under": null
+    },
+    {
+      "attack": false,
+      "capture": "clean-http-b.pcap",
+      "expected": {},
+      "scenario": "clean-http-b",
+      "sid": null,
+      "summary": "HTTP session with a near-miss path",
+      "target": "10.0.0.40",
+      "visible_under": null
+    },
+    {
+      "attack": false,
+      "capture": "frag-identical-overlap.pcap",
+      "expected": {},
+      "scenario": "frag-identical-overlap",
+      "sid": null,
+      "summary": "overlapping fragments, same bytes",
+      "target": "10.0.0.10",
+      "visible_under": null
+    },
+    {
+      "attack": true,
+      "capture": "frag-overlap-bsd.pcap",
+      "expected": {
+        "frag:bsd": [
+          1000001
+        ]
+      },
+      "scenario": "frag-overlap-bsd",
+      "sid": 1000001,
+      "summary": "overlapping fragments, visible to bsd",
+      "target": "10.0.0.20",
+      "visible_under": "frag:bsd"
+    },
+    {
+      "attack": true,
+      "capture": "frag-overlap-first.pcap",
+      "expected": {
+        "frag:first": [
+          1000001
+        ]
+      },
+      "scenario": "frag-overlap-first",
+      "sid": 1000001,
+      "summary": "overlapping fragments, visible to first",
+      "target": "10.0.0.30",
+      "visible_under": "frag:first"
+    },
+    {
+      "attack": true,
+      "capture": "frag-overlap-linux.pcap",
+      "expected": {
+        "frag:linux": [
+          1000001
+        ]
+      },
+      "scenario": "frag-overlap-linux",
+      "sid": 1000001,
+      "summary": "overlapping fragments, visible to linux",
+      "target": "10.0.0.10",
+      "visible_under": "frag:linux"
+    },
+    {
+      "attack": false,
+      "capture": "isn-wrap.pcap",
+      "expected": {},
+      "scenario": "isn-wrap",
+      "sid": null,
+      "summary": "flow whose sequence numbers wrap",
+      "target": "10.0.0.20",
+      "visible_under": null
+    },
+    {
+      "attack": false,
+      "capture": "retransmit-benign.pcap",
+      "expected": {},
+      "scenario": "retransmit-benign",
+      "sid": null,
+      "summary": "identical-byte retransmissions",
+      "target": "10.0.0.30",
+      "visible_under": null
+    },
+    {
+      "attack": true,
+      "capture": "tcp-overlap-first.pcap",
+      "expected": {
+        "tcp:first": [
+          1000002
+        ]
+      },
+      "scenario": "tcp-overlap-first",
+      "sid": 1000002,
+      "summary": "overlapping TCP segments, first-wins host",
+      "target": "10.0.0.30",
+      "visible_under": "tcp:first"
+    },
+    {
+      "attack": true,
+      "capture": "tcp-overlap-first-hex.pcap",
+      "expected": {
+        "tcp:first": [
+          1000003
+        ]
+      },
+      "scenario": "tcp-overlap-first-hex",
+      "sid": 1000003,
+      "summary": "shellcode marker, first-wins host",
+      "target": "10.0.0.30",
+      "visible_under": "tcp:first"
+    },
+    {
+      "attack": true,
+      "capture": "tcp-overlap-last.pcap",
+      "expected": {
+        "tcp:last": [
+          1000002
+        ]
+      },
+      "scenario": "tcp-overlap-last",
+      "sid": 1000002,
+      "summary": "overlapping TCP segments, last-wins host",
+      "target": "10.0.0.40",
+      "visible_under": "tcp:last"
+    }
+  ],
+  "seed": 1
+}

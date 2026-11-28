@@ -1,0 +1,5 @@
+# Signature subset used by the evasion set. Fragment attacks carry UDP, TCP attacks carry HTTP.
+alert udp any any -> any any (msg:"phf probe in UDP datagram"; content:"/cgi-bin/phf"; sid:1000001;)
+alert tcp any any -> any 80 (msg:"phf CGI probe"; content:"/cgi-bin/phf"; nocase; sid:1000002;)
+alert tcp any any -> any 80 (msg:"shellcode marker in request"; content:"|90 90 90 90 eb 1f 5e 89|"; sid:1000003;)
+alert tcp any any -> any 80 (msg:"HTTP TRACE method"; content:"TRACE "; depth:6; sid:1000004;)

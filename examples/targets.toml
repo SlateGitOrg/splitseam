@@ -1,0 +1,17 @@
+# Overlap policy per protected host. Traffic to any other address uses [defaults].
+[defaults]
+fragments = "first"
+tcp = "first"
+
+[targets."10.0.0.10/32"]
+fragments = "linux"
+
+[targets."10.0.0.20/32"]
+fragments = "bsd"
+
+[targets."10.0.0.30/32"]
+fragments = "first"
+tcp = "first"
+
+[targets."10.0.0.40/32"]
+tcp = "last"
